@@ -44,7 +44,7 @@ Then, in your attributes, supply the name for the authority you want to target.
 [RemoteAuthorize<PermissionEnum>("authority1", PermissionEnum.AircraftCreate)]
 ```
 
-## Non-generic authorize attributes
+## Non-generic attributes
 If the usage of generic attributes is a nuisance or ugly to you, you can inherit from the attributes provided and not need to supply your enum type each call like so:
 ```
 public class LocalAuthorizeAttribute : LocalAuthorizeAttribute<PermissionEnum>
