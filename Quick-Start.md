@@ -4,6 +4,12 @@ The following things are required for PermissionServer to work:
 * An authorization evaluator which actually makes your decisions.
 * Some statements in ```Program.cs``` or wherever you configure your application and it's service container.
 
+## Installation
+If using multi-tenancy:
+```dotnet add package PermissionServer```
+Or:
+```dotnet add package PermissionServer.Singletenant```
+
 ## Enums
 Define your permission and permission category enums. These have optional attributes which contain data about your attribute. These should be created in a way that allows both your client and your authority to use them, for instance in a shared library.
 ```
