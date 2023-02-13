@@ -10,6 +10,7 @@ If using multi-tenancy:
 ```dotnet add package PermissionServer```
 
 Or:
+
 ```dotnet add package PermissionServer.Singletenant```
 
 ## Enums
