@@ -7,6 +7,7 @@ The following things are required for PermissionServer to work:
 ## Installation
 If using multi-tenancy:
 ```dotnet add package PermissionServer```
+
 Or:
 ```dotnet add package PermissionServer.Singletenant```
 
