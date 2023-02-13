@@ -71,4 +71,7 @@ var app = builder.ConfigureServices();
 app.UsePermissionServer();
 ```
 
+## User and tenant id sourcing
+By default, the user id is sourced through your JWT's "sub" claim. Your tenant id is sourced through your route data template as defined in your controller. [Read more here.](https://github.com/Perustaja/PermissionServer/wiki/Optional-Configuration#custom-route-data-identifiers)
+
 For further configuration options, see [optional configuration](#placeholder). Some common ones include [Entity Framework support](#non-generic-authorize-attributes) and [multiple clients or servers](#non-generic-authorize-attributes).
