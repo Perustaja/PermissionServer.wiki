@@ -31,7 +31,7 @@ public enum MyPermissionCategory : byte
     Aircraft
 }
 ```
-The ```CategoryData``` attribute contains a name for the category, if one isn't provided the name of the value is used (in this case there'd be no difference without the attribute). The PermissionData attribute can have the generic [removed](#non-generic-authorize-attributes) if desired.
+The ```CategoryData``` attribute contains a name for the category, if one isn't provided the name of the value is used (in this case there'd be no difference without the attribute). The PermissionData attribute can have the generic [removed](https://github.com/Perustaja/PermissionServer/wiki/Optional-Configuration#non-generic-authorize-attributes) if desired.
 
 ## Evaluator 
 You must provide an evaluator that takes the data used to actually make the decision. All you have to do is implement the ```IAuthorizationEvaluator``` interface provided by the package. If you're using the single-tenant package, the tenant id parameter will be absent. This only needs to be present in the authority application.
