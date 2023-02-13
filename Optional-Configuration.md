@@ -19,7 +19,7 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 
 Now apply migrations and generate your database normally. Note that changes to your enum values will affect the database, but only during migrations. Whenever migrations are applied, PermissionServer will synchronize these two enums to your database. It's up to you to ensure breaking changes are handled, for example cascading deletion of relational objects when a permission is deleted. 
 
-## More than just client & authority
+## More than just 1 client & 1 authority
 To have multiple clients, but one authority, supply all of the client urls when registering PermissionServer in your authority:
 ```Program.cs```
 ```
