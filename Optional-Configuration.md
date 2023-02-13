@@ -20,14 +20,16 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 Now apply migrations and generate your database normally. Note that changes to your enum values will affect the database, but only during migrations. Whenever migrations are applied, PermissionServer will synchronize these two enums to your database. It's up to you to ensure breaking changes are handled, for example cascading deletion of relational objects when a permission is deleted. 
 
 ## More than just 1 client & 1 authority
-To have multiple clients, but one authority, supply all of the client urls when registering PermissionServer in your authority:
+### Multiple clients, one authority
+Supply all of the client urls when registering PermissionServer in your authority:
 ```Program.cs```
 ```
 builder.Services.AddPermissionServer<MyPermission, MyPermissionCategory>()
     .AddRemoteAuthorization<MyEvaluator>(new [] {"client-1-url", "client-2-url" });
 ```
 
-To have multiple authorities for one client, within the client supply a tuple where each contains a name for the authority to be used in attributes and its url:
+### Multiple authorities, one client
+Within the client supply a value tuple where each contains a name for the authority to be used in attributes and its url:
 ```Program.cs```
 ```
 builder.Services.AddPermissionServer<MyPermission, MyPermissionCategory>()
