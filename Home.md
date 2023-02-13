@@ -1,4 +1,5 @@
 [Check out the demo!](https://github.com/Perustaja/PermissionServerDemo)
+
 [Quick-start guide](https://github.com/Perustaja/PermissionServer/wiki/Quick-Start)
 
 PermissionServer is a library that allows applications to make authorization decisions without storing the authorization information (roles, permissions, etc.) in a JWT. PermissionServer makes use of finely-grained permissions as opposed to ASP.NET claims, roles, or similar. You can still group these individual permissions into roles, as shown in the demo.
