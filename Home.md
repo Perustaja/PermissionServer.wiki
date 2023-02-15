@@ -2,7 +2,7 @@
 
 [Quick-start guide](https://github.com/Perustaja/PermissionServer/wiki/Quick-Start)
 
-PermissionServer is a library that allows applications to make authorization decisions without storing the authorization information (roles, permissions, etc.) in a JWT. PermissionServer makes use of finely-grained permissions as opposed to ASP.NET claims, roles, or similar. You can still group these individual permissions into roles, as shown in the demo.
+PermissionServer is a library that provides authorization attributes exactly like vanilla ASP.NET, but with support for remote authorization and finely-grained permissions to avoid storing authorization information in a JWT.
 
 ## What PermissionServer does
 - Adds local and/or remote authorization to the application with attributes for controllers and controller actions. These can be type-safe if desired.
@@ -19,4 +19,5 @@ Basically, if you want to see a full working example, see the demo. The demo inc
 PermissionServer, like any form of authorization library, is opinionated. It may not be what is best for your project. It may be close, but you may need to expand upon it. 
 - You must use the suggested method of defining permissions and permission categories. You must use enums, and not some form of ASP.NET claims.
 - You must make authorization decisions solely based on a user id, a tenant id (unless you're using the single-tenant package), and an optional list of permissions.
+- PermissionServer uses GRPC calls for authorization. This means you must add support for HTTP/2 and handle any necessary CORS policy setup between authority and server.
 
