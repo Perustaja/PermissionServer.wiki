@@ -19,5 +19,5 @@ Basically, if you want to see a full working example, see the demo. The demo inc
 PermissionServer, like any form of authorization library, is opinionated. It may not be what is best for your project. It may be close, but you may need to expand upon it. 
 - You must use the suggested method of defining permissions and permission categories. You must use enums, and not some form of ASP.NET claims.
 - You must make authorization decisions solely based on a user id, a tenant id (unless you're using the single-tenant package), and an optional list of permissions.
-- PermissionServer uses GRPC calls for authorization. This means you must add support for HTTP/2 and handle any necessary CORS policy setup between authority and server.
+- PermissionServer uses gRPC calls for authorization. This means you must add support for HTTP/2 and handle any necessary CORS policy setup between authority and server.
 - C# version >= 11.0, because generic attributes are required. 
