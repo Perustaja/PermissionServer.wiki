@@ -71,7 +71,28 @@ var app = builder.ConfigureServices();
 app.UsePermissionServer();
 ```
 
+## Protecting your controller endpoints
+Two attributes are provided for usage, ```RemoteAuthorizeAttribute``` for usage on a client, and ```LocalAuthorizeAttribute``` for protecting controllers or controller actions on the authority that don't need a remote call (for example, your identity provider may allow users to edit their tenant roles or the tenant itself). The two have the same signature unless you have multiple authorities. You must provide your permission enum type as a generic parameter, again if this is a nuisance it can be [removed](https://github.com/Perustaja/PermissionServer/wiki/Optional-Configuration#non-generic-attributes). The attribute takes an optional bunch of permissions required for this controller or action.
+
+```LocalAuthorizeAttribute```
+```
+[HttpPost("organizations/{tenantId}/roles")]
+[LocalAuthorize<MyPermission>(MyPermission.RolesCreate)]
+public async Task<IActionResult> CreateTenantRole(Guid tenantId, ...) { }
+```
+
+Note in the above use that a permission has been provided, you can provide multiple here if desired.
+
+```RemoteAuthorizeAttribute```
+```
+[HttpGet("{tenantId}/aircraft")]
+[RemoteAuthorize<MyPermission>]
+public async Task<IActionResult> Get(Guid tenantId) { }
+```
+
+And here none are provided, in this case only the user id and the tenant id will be provided to the ```IAuthorizationEvaluator```. For instance, you may just want to check that the user has access to the tenant here.
+ 
 ## User and tenant id sourcing
 By default, the user id is sourced through your JWT's "sub" claim. Your tenant id is sourced through your route data template as defined in your controller. [Read more here.](https://github.com/Perustaja/PermissionServer/wiki/Optional-Configuration#custom-route-data-identifiers)
 
-For further configuration options, see [optional configuration](#placeholder). Some common ones include [Entity Framework support](#non-generic-authorize-attributes) and [multiple clients or servers](#non-generic-authorize-attributes).
+For further configuration options, see [optional configuration](#placeholder). Some common ones include [Entity Framework support](https://github.com/Perustaja/PermissionServer/wiki/Optional-Configuration#entityframework-management-of-permission-and-permission-category) and [multiple clients or servers](https://github.com/Perustaja/PermissionServer/wiki/Optional-Configuration#more-than-just-1-client--1-authority).
