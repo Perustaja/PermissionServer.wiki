@@ -13,7 +13,7 @@ builder.Services.AddPermissionServer<MyPermission, MyPermissionCategory>()
 ```
 protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
-    modelBuilder.AddPermissionServer<PermissionEnum, PermissionCategoryEnum>();
+    modelBuilder.AddPermissionServer<MyPermission, MyPermissionCategory>();
 }
 ```
 
@@ -41,23 +41,23 @@ builder.Services.AddPermissionServer<MyPermission, MyPermissionCategory>()
 
 Then, in your attributes, supply the name for the authority you want to target.
 ```
-[RemoteAuthorize<PermissionEnum>("authority1", PermissionEnum.AircraftCreate)]
+[RemoteAuthorize<PermissionEnum>("authority1", MyPermission.AircraftCreate)]
 ```
 
 ## Non-generic attributes
 If the usage of generic attributes is a nuisance or ugly to you, you can inherit from the attributes provided and not need to supply your enum type each call like so:
 ```
-public class LocalAuthorizeAttribute : LocalAuthorizeAttribute<PermissionEnum>
+public class LocalAuthorizeAttribute : LocalAuthorizeAttribute<MyPermission>
 {
-    public LocalAuthorizeAttribute(params PermissionEnum[] permissions) : base(permissions) { }
+    public LocalAuthorizeAttribute(params MyPermission[] permissions) : base(permissions) { }
 }
 ```
 
 You can now use this attribute without the generic parameter across your application. The same applied for ```PermissionDataAttribute``` but with different parameters, e.g.:
 ```
-public class PermissionAttribute : PermissionDataAttribute<PermissionCategoryEnum>
+public class PermissionAttribute : PermissionDataAttribute<MyPermissionCategory>
 {
-    public PermissionAttribute(PermissionCategoryEnum cat, string name, string desc) : base(cat, name, desc) { }
+    public PermissionAttribute(MyPermissionCategory cat, string name, string desc) : base(cat, name, desc) { }
 }
 ```
 
@@ -69,7 +69,7 @@ Similarly, by default the user id is grabbed from the 'sub' claim of your JWT. I
 The following solves both issues
 ```Program.cs```
 ```
-builder.Services.AddPermissionServer<PermissionEnum, PermissionCategoryEnum>(o =>
+builder.Services.AddPermissionServer<MyPermission, MyPermissionCategory>(o =>
     {
         o.RouteDataTenantIdentifier = "myOtherIdentifier";
         o.JwtClaimUserIdentifier = "userId"
@@ -82,7 +82,7 @@ The above routedata identifier would work with an attribute of e.g. ```[HttpGet(
 If your tenant id and user id are obtained in other means, you can implement the interfaces and register them yourself, like so:
 ```Program.cs```
 ```
-builder.Services.AddPermissionServer<PermissionEnum, PermissionCategoryEnum>()
+builder.Services.AddPermissionServer<MyPermission, MyPermissionCategory>()
     .AddTenantProvider<MyTenantProvider>()
     .AddUserProvider<MyUserProvider>();
 ```
