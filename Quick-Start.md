@@ -2,7 +2,7 @@
 The following things are required for PermissionServer to work:
 * Permission & permission category enums.
 * An authorization evaluator which actually makes your decisions.
-* Some statements in ```Program.cs``` or wherever you configure your application and it's service container.
+* Some statements in ```Program.cs``` or wherever you configure your application and its service container.
 
 ## Installation
 If using multi-tenancy:
