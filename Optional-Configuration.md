@@ -53,7 +53,7 @@ public class LocalAuthorizeAttribute : LocalAuthorizeAttribute<MyPermission>
 }
 ```
 
-You can now use this attribute without the generic parameter across your application. The same applied for ```PermissionDataAttribute``` but with different parameters, e.g.:
+You can now use this attribute without the generic parameter across your application. The same applies for ```PermissionDataAttribute``` but with different parameters, e.g.:
 ```
 public class PermissionAttribute : PermissionDataAttribute<MyPermissionCategory>
 {
